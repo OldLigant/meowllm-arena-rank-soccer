@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# 工具本地构建缓存 / 回放 / 输出（不随开源包发布）
+tools/fb_bin/
+tools/replays/
+tools/out/
+*.o
+
+# 官方选手包与编译产物：请放在本目录之外（例如 ../contestant-kit），不要复制进来
+contestant-kit/
