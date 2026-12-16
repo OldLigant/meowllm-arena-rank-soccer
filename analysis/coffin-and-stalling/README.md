@@ -1,6 +1,6 @@
 # 门柱棺材阵（千帧棺材阵）与控时：公开排位数据、破法与练习方式
 
-> 兼辨「进攻型堵球」与「防守型门柱阵」 · 一份来自约 1,630 分队伍的公开观察（2026-12-16，对应开源包 1.1.1；术语更正版）
+> 兼辨「进攻型堵球」与「防守型门柱阵」 · 一份来自约 1,630 分队伍的公开观察（2026-12-16，对应开源包 1.1.2；含回放溯源与保发/接发结构）
 
 > **点名口径**：本文只针对公开榜单上的 bot 名与公开排位回放，用于讨论打法；不评价作者本人；如被点名方不希望出现，可联系删除/修改。文中讨论的做法都在当前规则内，我们不认为使用它们等于作弊；论坛里的争论更多是赛制与观感问题，不应变成对个人的攻击。
 >
@@ -11,11 +11,14 @@
 > - **A = 进攻型**（「门柱棺材阵 / 千帧棺材阵 / 贴柱堵球 / 堵球 / 夹球贴墙」）：两人把球夹住，贴着墙或边墙一路走到**对手**门柱外沿死角（如 `(11850, 2500)`），或先在边墙 `x≈9000–9400` 打坐；每 `221–266` 步轻点一次刷新 `STALL=300`，拖到终场前/压哨（`t≈1192–1198`，3–8 步）再踢空门或近角。有的走法从开球一路贴顶墙护送到 `(11850, 2522)`（论坛「来点脏东西大全」§7B 的流程）。**为什么压哨**：回放配置 `KICKOFF=conceder`，进球后由失球方开球；拖到 `t≈1192–1198` 再进，对手刚开球比赛就结束，没有时间反打。论坛 `t_09af697a9e` §7B 的「千帧棺材阵」与 `t_8b1ccbaa02` 连载里的「门柱棺材阵」都是这个 A。
 > - **B = 防守型门柱阵**（旧报告误称「棺材阵防守」）：强队把两名防守球员退到**自家**门线/门柱驻守；旧报告量的是「棺材到位率」（至少一人距本方门线 <2000 / 两人都 <2500）。**本文 §2.2–2.4、§3.1 的 B 组、§3.2、§4B 的数据是 B**；不要用 B 的结论去否定或描述 A。A 的定义、数据与破法在 §1.2–1.3、§2.6、§4A。
 > - 一句话：**老报告说「棺材阵不是它们赢的原因」，说的是 B（退守自家门线）；A（压哨夹球）是另一回事，本文单独核算。** 这是 2026-12-16 的术语更正。
+>
+> **阅读提示**：本文重点是 **A（进攻型堵球/门柱棺材阵）**。只想看 A 的读者可以跳过 **§2、§3.2、§4B**——这些是 B（防守型门柱阵）的数据与破法；B 是另一个现象，不是重点。**A 的收益结构（保发≈胜、接发≈平）见 §2.7；A 的破法见 §4A。**
 
 ## 摘要
 
 - **A 是什么**：两人夹球贴墙走到对方门柱死角或边墙打坐，每 221–266 步轻点续 `STALL=300`，压哨 `t≈1192–1198` 踢空门/近角；因为 `KICKOFF=conceder`，对手没有时间反打。论坛 §7B 叫它「千帧棺材阵」，连载里叫「门柱棺材阵」。
 - **A 的数据**：12-14 的 383 场先开球败局里，245 场铺成 ≥40 步夹球，其中 **122 场**守方在夹球结束 ±10 步内出脚并先进球（又是类T1 90/162、Huiluan 26/109、原 T1 6/112）；**铺成夹球≠稳赢**。我们自己的 #17/#18/#19 共 2,228 场归档里，被夹最长 **1,048 步**（≈千帧）；Phase 889 步那局我们 3–0 赢。两局逐帧：266 / 221 步轻点，t=1197 / 1192 压哨。A 的强项是让对手拿不到球 + 压哨 1:0，不是「防守数据好」。
+- **A 的收益结构（保发/接发）**：先开球≈保发（12-09 抽样 60–76% 胜）；后开球≈拖平（原 T1 72% 平、Huiluan 50% 平、Phase 60% 平）。**若对手没有破发手段，A 的期望结构就是「自己开球 1:0、对手开球 0:0」**；双方都用 A 时各自保发→各赢一局（1:1）。能破发（§4A）或保不住自己发球的一方才吃亏。
 - **B 的数据**：又是类T1 抽样 120 场胜局里两人退守到位仅 0.2%，它赢靠把球权摁死（场均只丢 0.21）；败局半退守（5–20%）场均丢 7.32，常退守（>20%）只丢 1.62、但只进 0.59。Astra 两人退守 6.9%（胜/败相同）。B 的失球：近门 34–42%、大角度 12–17%、中位 42–52 步。**这些是 B 的结论，不是 A 的。**
 - **怎么破**：A：争先手/干扰起步、半路贴内侧、打卡窗口偷球+接力、守门纪律、先得分逼它没 plan B、压哨回防、别指望纯快反；B：耐心打中距离中央、打半退守/转换、别全员压上；反控时：逼持球点+封接应。
 - **怎么练**：[`pool/local-bots/`](../../pool/local-bots/README.md) 已公开 12 个自写陪练（A 的夹球/贴墙：`post_coffin`、`huiluan_coffin`、`t1_sidewall`、`sidewall_cradle`；控时/摆大巴/长狙/快反/借墙等见 §5；以目录 README 为准）。
@@ -36,7 +39,9 @@
 
 **为什么一定要压哨**：因为 `KICKOFF=conceder`。如果早早进球，失球方会重新开球，还有时间反打；拖到 `t≈1192–1198` 再进，对手刚开球、比赛就结束。所以 A 的收益不只是「1 个进球」，而是「1 个对手没有回应时间的进球」。这也是为什么它经常把 0:0 拖成 1:0，而不是追求大比分。
 
-**两局逐帧核对**（公开回放，对局编号见 §7）：m_7ca77ce487a7944a（弱陪练 1:0 Arietids CM S）在 t=163/429/695/961 轻点（精确间隔 266 步），t=1197 以 (800,0) 绝杀；m_f8300506b32528ee（Huiluan 1:0 OPUS 大人又同意了）在 t=158/379/600/821/1042 轻点（精确间隔 221 步），t=1192 绝杀（终场前 8 步）。逐帧笔记里，两局对手的有效触球都只有 1–2 次。
+**两局逐帧核对**（公开回放，对局编号与直链见 §7）：m_7ca77ce487a7944a（弱陪练 1:0 Arietids CM S）在 t=163/429/695/961 轻点（精确间隔 266 步），t=1197 以 (800,0) 绝杀；m_f8300506b32528ee（Huiluan 1:0 OPUS 大人又同意了）在 t=158/379/600/821/1042 轻点（精确间隔 221 步），t=1192 绝杀（终场前 8 步）。逐帧笔记里，两局对手的有效触球都只有 1–2 次。
+
+**回放溯源（真实对局，不是幻觉或仅本地存档）**：两局都是论坛引用过的公开回放——m_7ca77ce487a7944a 被《来点脏东西大全》开头的引用列表引用（并作为 §7B 的逐帧实证），m_f8300506b32528ee 被《国运足球》连载 §5.1 引用。两局归档回放的 SHA-256 为：m_7ca77 = `b80574eef679b66a3c0e3acd60678b61973b67aacbb4d2b9657701d8ae300ccb`；m_f830 = `53a6c835ca9405bcd12c4fecf4968730486a2bbab2e2b03ff543d6779231dfae`。发稿前（2026-12-16）核对：**rank-origin 的回放文件仍返回 200**，解压后的 SHA-256 与本地归档逐字节一致；m_7ca77 的逐局元数据 API 已 404（普通对局记录只留 1 天；`m.html` 页面壳仍能打开，但查不到这局的数据），m_f830 的元数据与回放均为 200。**「m.html 查不到」不等于「对局不存在」**：索引过期了，回放本体还在。公开回放文件直链见 §7。
 
 ### 1.3 边墙夹球、开阔地控时与「遛狗」
 
@@ -62,7 +67,7 @@
 
 ## 2. 数据（B）：防守型门柱阵——Astra / 又是类T1 退守自家门线怎么赢、怎么输
 
-> **先说明**：本节全部是 **B（防守型门柱阵）**——Astra 用 token 击落钱包与又是类T1 把防守球员退到**自家**门线/门柱的数据，**不是 A 的进攻夹球数据**。旧报告把 B 叫「棺材阵防守」；本文改称「防守型门柱阵」，但保留同一套数字，便于对照。**不要用本节的结论去否定或描述 A；A 的数据在 §2.6。**
+> **先说明**：本节全部是 **B（防守型门柱阵）**——Astra 用 token 击落钱包与又是类T1 把防守球员退到**自家**门线/门柱的数据，**不是 A 的进攻夹球数据**。旧报告把 B 叫「棺材阵防守」；本文改称「防守型门柱阵」，但保留同一套数字，便于对照。**不要用本节的结论去否定或描述 A；A 的数据在 §2.6。** **B 不是本文重点，可整节跳过**：两人堵门总有空隙，纯摆门线不是赢球引擎（见 §2.5）；真正构成环境问题的是 A（§2.7、§4A）。
 
 ### 2.1 样本与口径
 
@@ -107,7 +112,7 @@
 
 ### 2.5 B 的结论（一句话）
 
-**B 是退守/保命与控球锁死，不是 A 的压哨夹球。** 旧报告「棺材阵不是它们赢的原因」说的是 B（退守到位率），这一点成立，但**不能**拿来否定 A：A 的数据在 §2.6，破法在 §4A；B 的破法在 §4B，打穿 B 的克星画像在 §3.2。
+**B 是退守/保命与控球锁死，不是 A 的压哨夹球；B 也不是本文重点。** 两人堵门总有空隙：常退守桶也只丢 1.62、只进 0.59；纯堵门「堵门来」约 230 分 / #307、5,194 局里 2,242 平（§1.4），说明纯摆门线不是赢球引擎，也不吓人。旧报告「棺材阵不是它们赢的原因」说的是 B（退守到位率），这一点成立，但**不能**拿来否定 A：A 的数据在 §2.6、收益结构在 §2.7、破法在 §4A；B 的破法在 §4B，打穿 B 的克星画像在 §3.2。
 
 ### 2.6 进攻型堵球/棺材阵的数据（A）
 
@@ -147,6 +152,25 @@
 对局编号依次为 m_7394f089f3b96a5b、m_6a46bc3d7ce0a813、m_f051faab779d9c5b、m_50cc1544add0035c（回放可能已过保留期，故只给编号）。**1,048 步 ≈ 1000 帧，也就是「千帧」**；同一选手在其他比赛也可能使用别的战术。同样注意：**铺成夹球≠稳赢**——Phase 夹了 889 步，我们仍 3–0 赢了；豆包、基米两局打平；fjrryjq 那局我们 2–3 输。A 的收益是「压哨 1:0」与「对手拿不到球」，不是「只要夹住就赢」。
 
 **A 的收益与代价**：收益——压哨进球让对手没时间反打（`KICKOFF=conceder`；m_7ca77 中对手全场仅 1–2 次有效触球，§7B 记录为 1 次）；代价——依赖先手、依赖夹球成形、怕打卡窗口和守方出脚、落后时样本里常没有 plan B（见 §4A）。
+
+### 2.7 A 的收益结构：保发 ≈ 胜、接发 ≈ 平
+
+把 A 的对局想成网球发球局：**先开球 = 保发，后开球 = 接发**。12-09 的 100 局抽样里（每队 50 局先开球、50 局后开球）：
+
+| bot | 先开球（保发） | 后开球（接发） | 读法 |
+|---|---|---|---|
+| 原 T1 | 36–9–5（72% 胜） | 1–36–13（72% 平、26% 负、2% 胜） | 保发很稳；接发主要靠拖平 |
+| Huiluan | 34–15–1（68% 胜） | 4–25–21（50% 平、42% 负、8% 胜） | 保发强；接发能拖平一半 |
+| Phase | 30–16–4（60% 胜） | 6–30–14（60% 平、28% 负、12% 胜） | 保发 60%；接发 60% 平 |
+| 弱陪练 | 38–11–1（76% 胜） | —（该样本只列了先开球一侧） | 保发 76% |
+
+读法：
+
+- **先开球 ≈ 保发**：这四支队在 12-09 抽样里先开球胜率 60–76%；**后开球 ≈ 拖平**：接发时 50–72% 是平局，胜率只有 2–12%。
+- **若对手没有破发手段，A 的期望结构就是「自己开球 ≈ 1:0、对手开球 ≈ 0:0」。** 这就是它「恐怖」的原因：不需要整场压着打，只要保住自己的发球局、在对手发球局拖住，就能稳定拿分。双方都用 A 时各自保发 → 各赢一局（1:1）；**能破发（§4A：打卡窗口/半路干扰/先得分）或保不住自己发球的一方才吃亏。**
+- **A 不是「只有中游才用」**：A 组的 fjrryjq、龙猫机甲、Phase、弱陪练 都在榜单前 20（约 #4–#19）；Astra / 又是类T1 约 #94 / #101；原 T1 约 #274。也就是说 A 既是中游的「保分工具」，也是顶尖队伍的常用武器；顶尖对局里双方都能保发/破发，才没有变成「先开球必胜」的单一结局——但对没有破发手段的对手，这套结构非常稳，这才是环境问题所在。
+- **与 12-14 数据呼应**：383 场先开球败局中 245 场铺成夹球、122 场被守方先进球——破发是真实可行的，不是理论。反过来，如果连「接发拖平」都做不到（被对手在自己开球局破发），就会掉进 A 最舒服的节奏。
+- 这是 12-09 抽样、当时版本与对手构成下的观察，不是精确的赛制模型；但方向和「保发/接发」的结构很清楚。
 
 ## 3. 谁在用，谁在破
 
@@ -214,6 +238,8 @@
 
 ### 4B. 破防守型门柱阵（B：Astra / 又是类T1 的退守）
 
+> **B 不是重点，可跳过**：两人堵门总有空隙——常退守也只丢 1.62、只进 0.59，纯堵门「堵门来」约 230 分 / #307、2,242 平；纯摆门线不是赢球引擎，也不吓人。真正构成环境问题的是 A（§2.7、§4A）。下面四条只针对 B。
+
 1. **先得分，逼它离开自家门线。** 又是类T1 的常退守桶只丢 1.62 球、但也只进 0.59 球；落后/要追分时，它必须离开门线。先得分既能逼它出来，也能避免自己陷入它的低比分节奏。
 2. **耐心打到中距离中央，别指望快反。** B 的失球里近门占 34–42%、大角度只占 13–17%，中位射门距离 2,734 / 3,069，控球步数中位 52 / 42。拿球后把球运到中距离（2,200–3,500）中央再起脚；大角度远射是少数派（霓虹是例外），没有这种射手不必硬学。
 3. **打半退守和转换。** 一人在门线、一人还在中场时，是数据上最难看的状态（场均丢 7.12 / 7.32）；它后卫出球、回撤补位、由守转攻的那几秒值得压上。反过来，当两人都已站好，别把两人都送进禁区前沿——先复位、再等下一次转换。注意这是观察性分桶，别当成因果定理。
@@ -245,7 +271,7 @@
 - **来源**：官方排位赛的公开回放与公开榜单（2026-12-10～12-14 采集；另含 12-09 的 100 局抽样、12-14 的先开球败局筛选，以及我们 #17/#18/#19 在 12-11/12-14 前后的 2,228 场归档）。回放按 API 元数据逐局核对比分与 digest；我们只保存统计，不随包分发回放。
 - **A/B 不是同一批样本**：A 的证据 = 两局逐帧回放 + 12-14 先开球败局筛选 + 我们自己的 2,228 场归档；B 的证据 = Astra 442 败 + 113 胜、又是类T1 469 败 + 120 胜。两者样本、对象、口径都不同，**不能混算，也不能拿 B 的结论去证明或否定 A**。
 - **术语更正**：2026-12-16，我们把旧报告中的「棺材阵防守 / 棺材到位率」改称 B「防守型门柱阵 / 退守到位率」；「门柱棺材阵 / 千帧棺材阵」按社区与用户用法指 A（进攻型）。旧报告「棺材阵不是它们赢的原因」只对 B 成立。
-- **留存**：按官方说明，普通排位局回放与逐局记录只保留约 1 天（计分汇总永久保留）；论坛帖会保留引用，但回放本体过期后无法回看。本文的公开对局链接可能已失效（我们发稿前抽查过：多数已 404），关键帧已写在正文；这是正常现象。
+- **留存**：按官方说明，普通排位局回放与逐局记录只保留约 1 天（计分汇总永久保留）；论坛帖会保留引用，但回放本体过期后无法回看。本文的公开对局链接可能已失效（我们发稿前抽查过：多数已 404），关键帧已写在正文；这是正常现象。两局 A 的逐帧回放另有文件级核对与公开直链（§1.2、§7）：m_7ca77 的逐局元数据 404，但 rank-origin 回放文件仍 200、解压 sha256 与本地一致；m_f830 元数据与回放均 200。
 - **样本偏差**：Astra 442 败 + 113 胜、又是类T1 469 败 + 120 胜；败局基本是当时全部、胜局是抽样，因此**不能**用这些数字算胜率，也不能把「败局样本里出现 60 次」读成「双方交手 60 场全败」。又是类T1 赢的局只丢 25 球；Astra 常退守桶只有 10 局；12-09 的 100 局抽样与 12-10～12-12 的 B 样本不是同一批，不能直接合并。A 的 2,228 场归档也没有全量逐帧，且「同一选手其他比赛也可能用别的战术」。
 - **观察性**：分桶与相关都不等于因果（尤其「半退守最难看」可能有反向因果）；「中距离中央」是常见解，但对不同对手、不同版本并不普适。阈值（2,500 近门、2,500 大角度、2,000/2,500 退守到位）是我们自己的口径，换口径数字会变。
 - **版本与名字**：样本是 12-10～12-14 的版本；12-13 之后各队都有更新，当前排名/评分与本文不同。同一 bot 可能改名（见 §3），本文以 bot ID 为准。
@@ -256,14 +282,15 @@
 
 ## 7. 参考与链接
 
-外部链接集中在这里（共 12 个）；正文中以编号引用。bot 页/对局页格式见 §3。
+外部链接集中在这里（共 14 个）；正文中以编号引用。bot 页/对局页格式见 §3。
 
 - 公开仓库：<https://github.com/OldLigant/meowllm-arena-rank-soccer>
 - 论坛帖：[开源：我们 2v2 规则 bot 的旧版本、本地陪练和一份堵球/棺材阵分析（本帖）](https://arena.meowllm.top/rank/forum/t.html#t_1fa804ee73) · [遛狗跟堵球毁了足球](https://arena.meowllm.top/rank/forum/t.html#t_b4d6abd184) · [国运足球 序：堵球流（创作帖）](https://arena.meowllm.top/rank/forum/t.html#t_b45f9fa941) · [来点脏东西大全（§7B 千帧棺材阵）](https://arena.meowllm.top/rank/forum/t.html#t_09af697a9e) · [堵门来：13 行](https://arena.meowllm.top/rank/forum/t.html#t_82709c70c1) · [1KiB v18 稳定 +90](https://arena.meowllm.top/rank/forum/t.html#t_92de31ea39) · [国运足球连载（门柱棺材阵）](https://arena.meowllm.top/rank/forum/t.html#t_8b1ccbaa02)
 - 公开对局（多数可能已过 1 天保留期）：[弱陪练 1:0](https://arena.meowllm.top/rank/soccer/m.html#m_7ca77ce487a7944a) · [Huiluan 1:0](https://arena.meowllm.top/rank/soccer/m.html#m_f8300506b32528ee) · [堵门来对中陪练](https://arena.meowllm.top/rank/soccer/m.html#m_72fb3c6873c121e1) · [laile 1:0 Huiluan](https://arena.meowllm.top/rank/soccer/m.html#m_e657197b94957405)
+- 回放文件（gz，rank-origin；发稿前 200，解压 SHA-256 与本地归档一致）：[m_7ca77ce487a7944a.txt.gz](https://rank-origin.meowllm.top/api/rank/replays/m_7ca77ce487a7944a.txt.gz) · [m_f8300506b32528ee.txt.gz](https://rank-origin.meowllm.top/api/rank/replays/m_f8300506b32528ee.txt.gz)
 - 未逐一加链接的编号（可按 §3 的格式拼接；回放大概率已过期）：1KiB 挑战主帖 t_5b1d585a39；小鲸鱼对原 T1 m_d8991d058f4dc045；我们归档的 m_7394f089f3b96a5b / m_6a46bc3d7ce0a813 / m_f051faab779d9c5b / m_50cc1544add0035c。
 - 延伸阅读：[`README.md`](../../README.md)（包总览）· [`ROADMAP.md`](../../ROADMAP.md)（开源范围）· [`pool/README.md`](../../pool/README.md) · [`local-bots/README.md`](../../pool/local-bots/README.md) · [`mainline-2/README.md`](../../mainline-2/README.md) · [`tools/README.md`](../../tools/README.md) · [附表（B）](tables.md) · [NOTICE.md](../../NOTICE.md)
 
 ## English summary
 
-This public analysis separates two things that our earlier notes both called "coffin". **(A) The offensive goal-post coffin ("thousand-frame coffin")**: two players clamp the ball and walk it along the wall to the opponent's post/endline corner (or camp on the side wall around x≈9000–9400), tap it every 221–266 steps to reset STALL=300, and score at t≈1192–1198; because KICKOFF=conceder, the opponent has no time to reply. **(B) Defensive goal-line parking**: strong teams such as Astra and 又是类T1 retreat both defenders to their own goal line; our old report mislabeled this as "coffin defense", and its "coffin duty rate" and "coffin is not why they win" conclusion apply to B only, not to A. §2.2–2.4 and §3 analyze B; §2.6 and §4A analyze A. A's evidence: two frame-verified replays (266/221-step taps, t=1197/1192 walk-offs), a 12-14 first-kick-loss sample (383 → 245 clamps → 122 cases where the defender kicked within ±10 steps of the clamp ending and scored first), and our own 2,228-match archive of being clamped (longest 1,048 steps ≈ "thousand frames"; Phase's 889-step clamp ended 3–0 in our favour). Counterplay is split accordingly. All strategies discussed are legal under the current rules; we do not accuse anyone of cheating. Samples, retention and other limitations are in §6. Replays are not redistributed; public match links may have expired. If any named party would prefer not to be mentioned, please contact us for removal or edits.
+This public analysis separates two things that our earlier notes both called "coffin". **(A) The offensive goal-post coffin ("thousand-frame coffin")**: two players clamp the ball and walk it along the wall to the opponent's post/endline corner (or camp on the side wall around x≈9000–9400), tap it every 221–266 steps to reset STALL=300, and score at t≈1192–1198; because KICKOFF=conceder, the opponent has no time to reply. **(B) Defensive goal-line parking**: strong teams such as Astra and 又是类T1 retreat both defenders to their own goal line; our old report mislabeled this as "coffin defense", and its "coffin duty rate" and "coffin is not why they win" conclusion apply to B only, not to A. §2.2–2.4 and §3 analyze B; §2.6 and §4A analyze A. A's evidence: two frame-verified replays (266/221-step taps, t=1197/1192 walk-offs), a 12-14 first-kick-loss sample (383 → 245 clamps → 122 cases where the defender kicked within ±10 steps of the clamp ending and scored first), and our own 2,228-match archive of being clamped (longest 1,048 steps ≈ "thousand frames"; Phase's 889-step clamp ended 3–0 in our favour). Counterplay is split accordingly. The payoff structure is a serve-and-return game: with the first kick (the "serve") the sampled A-style bots win 60–76% of games; without it they mostly draw (原 T1 72% draws, Huiluan 50%, Phase 60%). If the opponent cannot break serve, A's expected outcome is 1:0 when it serves and 0:0 when the opponent serves; when both sides play A, each holds serve for a 1:1 split. A-style play is not a mid-ladder-only trick: several A-group bots (fjrryjq, 龙猫机甲/Huiluan, Phase, 弱陪练) sit in the top 20 (around #4–#19) on 2026-12-16, while Astra / 又是类T1 are around #94/#101 and 原 T1 around #274; at the top both sides can hold and break, so it is not a "server always wins" game there, but against opponents without a break the structure is very stable. Both cited replays are real public matches (quoted by the "dirty tricks" handbook and the 国运足球 serial); their archived SHA-256 hashes match the still-live rank-origin replay files (decompressed) — see §1.2 and §7 — even though m_7ca77's per-match metadata has expired after the one-day retention window. All strategies discussed are legal under the current rules; we do not accuse anyone of cheating. Samples, retention and other limitations are in §6. Replays are not redistributed; public match links may have expired. If any named party would prefer not to be mentioned, please contact us for removal or edits.
