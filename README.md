@@ -1,8 +1,9 @@
 # meowllm-arena-rank-soccer · 开源子集
 
-> 公开仓库：**<https://github.com/OldLigant/meowllm-arena-rank-soccer>**（由私有主仓库的 `opensource/` 目录同步生成；本包版本 **1.1.0**，见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）。
+> 公开仓库：**<https://github.com/OldLigant/meowllm-arena-rank-soccer>**（由私有主仓库的 `opensource/` 目录同步生成；本包版本 **1.1.1**，见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）。
 > **本包是什么**：一个 2v2 足球排位赛（`soccer_2v2`）bot 项目的开源子集——**G1 全部 11 个发布**、**G2 早期 5 个发布**（2.0.0–2.4.0）、**12 个自写本地陪练**、一份**堵球/棺材阵/控时**的公开分析、历史文档与一套回放/评测/归因工具。
 > **不包含**：当前在役主线 2.5.0–2.7.0（含 2.7.0 / 官方 #19）、主线 3、第三方对手源码、数据/回放、凭据、官方选手包。范围与节奏见 [ROADMAP.md](ROADMAP.md)；第三方边界见 [NOTICE.md](NOTICE.md)；许可证 **MIT**（[LICENSE](LICENSE)）。
+> **论坛讨论帖**（2026-12-16）：<https://arena.meowllm.top/rank/forum/t.html#t_1fa804ee73>。分析文档采用术语区分：**进攻型**「门柱棺材阵 / 千帧棺材阵 / 堵球」= 夹球贴墙走到对方门柱/底线、轻点续命、压哨或终场前进球；**防守型**「门柱阵」= 强队退守自家门线。两者数据分开统计，见 [analysis/coffin-and-stalling](analysis/coffin-and-stalling/README.md)。
 
 ## 1. 这是什么
 
@@ -29,12 +30,12 @@
 opensource/
 ├── README.md                  # 本文件
 ├── VERSIONS.md                # SemVer ↔ 官方# ↔ 公开状态
-├── CHANGELOG.md               # 开源包版本记录（1.0.0 → 1.1.0）
+├── CHANGELOG.md               # 开源包版本记录（1.0.0 → 1.1.1）
 ├── ROADMAP.md                 # 开源范围与节奏（何时补 G2 全量、哪些永不开源）
 ├── LICENSE                    # MIT
 ├── NOTICE.md                  # 第三方边界与原创性说明
 ├── AGENTS.md                  # 修改本目录的规则
-├── VERSION                    # 1.1.0
+├── VERSION                    # 1.1.1
 ├── mainline-1/                # G1 全量（1.0.0–1.10.0）
 │   ├── README.md / CHANGELOG.md
 │   ├── releases/SHA256SUMS + <semver>/source.cpp（11 份）
@@ -79,7 +80,7 @@ opensource/
 
 ## 4. 路线图（简述）
 
-- **现在（1.1.0）**：G1 全量 + G2 2.0.0–2.4.0 + 12 个本地陪练 + 堵球分析 + 工具。
+- **现在（1.1.1）**：G1 全量 + G2 2.0.0–2.4.0 + 12 个本地陪练 + 堵球分析（2026-12-16 术语更正：A 进攻型 / B 防守型门柱阵拆开）+ 工具。
 - **当主线 3（3.0.x）上线后**：补全 G2（2.5.0–2.7.0）源码/文档，并公开暂缓的 2 个 keepaway 陪练；届时 G2 全系列按“退役主线”方式完整开放。
 - **G3**：是否/如何开源等到有可验证成果后再决定。
 - 完整说明与更新规则见 [ROADMAP.md](ROADMAP.md)。
