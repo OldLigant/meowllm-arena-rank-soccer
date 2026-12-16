@@ -1,6 +1,6 @@
 # meowllm-arena-rank-soccer · 开源子集
 
-> 公开仓库：**<https://github.com/OldLigant/meowllm-arena-rank-soccer>**（由私有主仓库的 `opensource/` 目录同步生成；本包版本 **1.1.2**，见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）。
+> 公开仓库：**<https://github.com/OldLigant/meowllm-arena-rank-soccer>**（由私有主仓库的 `opensource/` 目录同步生成；本包版本 **1.1.3**，见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）。
 > **本包是什么**：一个 2v2 足球排位赛（`soccer_2v2`）bot 项目的开源子集——**G1 全部 11 个发布**、**G2 早期 5 个发布**（2.0.0–2.4.0）、**12 个自写本地陪练**、一份**堵球/棺材阵/控时**的公开分析、历史文档与一套回放/评测/归因工具。
 > **不包含**：当前在役主线 2.5.0–2.7.0（含 2.7.0 / 官方 #19）、主线 3、第三方对手源码、数据/回放、凭据、官方选手包。范围与节奏见 [ROADMAP.md](ROADMAP.md)；第三方边界见 [NOTICE.md](NOTICE.md)；许可证 **MIT**（[LICENSE](LICENSE)）。
 > **论坛讨论帖**（2026-12-16）：<https://arena.meowllm.top/rank/forum/t.html#t_1fa804ee73>。分析文档采用术语区分：**进攻型**「门柱棺材阵 / 千帧棺材阵 / 堵球」= 夹球贴墙走到对方门柱/底线、轻点续命、压哨或终场前进球；**防守型**「门柱阵」= 强队退守自家门线。两者数据分开统计，见 [analysis/coffin-and-stalling](analysis/coffin-and-stalling/README.md)。
@@ -30,12 +30,12 @@
 opensource/
 ├── README.md                  # 本文件
 ├── VERSIONS.md                # SemVer ↔ 官方# ↔ 公开状态
-├── CHANGELOG.md               # 开源包版本记录（1.0.0 → 1.1.2）
+├── CHANGELOG.md               # 开源包版本记录（1.0.0 → 1.1.3）
 ├── ROADMAP.md                 # 开源范围与节奏（何时补 G2 全量、哪些永不开源）
 ├── LICENSE                    # MIT
 ├── NOTICE.md                  # 第三方边界与原创性说明
 ├── AGENTS.md                  # 修改本目录的规则
-├── VERSION                    # 1.1.2
+├── VERSION                    # 1.1.3
 ├── mainline-1/                # G1 全量（1.0.0–1.10.0）
 │   ├── README.md / CHANGELOG.md
 │   ├── releases/SHA256SUMS + <semver>/source.cpp（11 份）
@@ -46,7 +46,7 @@ opensource/
 │   ├── releases/SHA256SUMS + <semver>/source.cpp（5 份）
 │   └── docs/                  # RESULTS(2.0.0) / V13(2.1.0) / V14(2.2.0) / V16(2.4.0)，已脱敏
 ├── pool/
-│   ├── README.md              # 本地陪练/参考池说明
+│   ├── README.md              # 本地陪练/参考池说明（含私有池未开源组成）
 │   └── local-bots/            # 12 个自写、从未上榜的本地陪练（+ README）
 ├── analysis/
 │   └── coffin-and-stalling/   # 堵球/棺材阵/控时：现象、数据、点名、破法、局限
@@ -71,7 +71,7 @@ opensource/
 | **G2 近期** 2.5.0–2.7.0（含当前在役 2.7.0 / 官方 #19） | **暂不包含**；计划在 3.0.x 上线后补全（[ROADMAP.md](ROADMAP.md)） |
 | 含 2.5.0+ 主力防守组件的本地陪练（`open_keepaway`、`keepaway_hunter`） | **暂缓**，随 G2 全量一起公开 |
 | **G3** 学习主线 | 不包含（尚未启动） |
-| 第三方对手源码/权重（官方 AI、社区投稿、fly-football/flywire 等） | **永不开源**（受各自许可/分发边界约束） |
+| 第三方对手源码/权重（官方 AI、社区投稿、fly-football/flywire、Sun Soccer 等；私有池完整组成见 [pool/README.md](pool/README.md)） | **永不开源**（受各自许可/分发边界约束） |
 | 数据/回放/对局记录/BC 数据/私有评测结果 | **永不开源** |
 | 凭据/密钥、私有工具/实验/归档 | **永不开源** |
 | 官方选手包 `contestant-kit` | 不随本包分发（公开 MIT，请从官方渠道获取：<https://github.com/chen-006/meow-ai-arena>） |
@@ -80,7 +80,7 @@ opensource/
 
 ## 4. 路线图（简述）
 
-- **现在（1.1.2）**：G1 全量 + G2 2.0.0–2.4.0 + 12 个本地陪练 + 堵球分析（A 进攻型 / B 防守型门柱阵拆开；含回放溯源与「保发/接发」结构）+ 工具。
+- **现在（1.1.3）**：G1 全量 + G2 2.0.0–2.4.0 + 12 个本地陪练 + 堵球分析（A 进攻型 / B 防守型门柱阵拆开；含回放溯源与「保发/接发」结构）+ 工具 + 私有池组成说明。
 - **当主线 3（3.0.x）上线后**：补全 G2（2.5.0–2.7.0）源码/文档，并公开暂缓的 2 个 keepaway 陪练；届时 G2 全系列按“退役主线”方式完整开放。
 - **G3**：是否/如何开源等到有可验证成果后再决定。
 - 完整说明与更新规则见 [ROADMAP.md](ROADMAP.md)。
@@ -153,4 +153,4 @@ g++ -std=c++17 -O2 -I../contestant-kit tools/goal_explain.cpp -o /tmp/goal_expla
 
 ## 9. English summary
 
-This is the open-source subset of our 2v2 soccer (`soccer_2v2`) bot project. It contains: **G1** — all 11 online releases (SemVer 1.0.0–1.10.0, official #1–#11) of our hand-written rule/search bot, with historical notes; **G2 early** — releases 2.0.0–2.4.0 (official #12–#16) of our independent two-player possession/control rule bot, with sanitized release notes (2.5.0–2.7.0, including the current live 2.7.0, are withheld until mainline 3 ships); **12 local sparring bots** we wrote (never submitted) reproducing coffin/post/wall/keepaway/clock-control/transition styles; a public analysis of the "coffin / stalling" meta with statistics, named public ladder bots, and counterplay; and a self-contained toolkit (replay parser, kickoff-Markov analyzer, behavioural-similarity check, fast in-process bench, goal attribution). It is **not SOTA**: G1 peaked ~756, our live G2 is ~1,630. What we hope is useful: the methodology (only ladder validates behaviour-level changes; local sparring misleads), the negative results, the reproducible release snapshots, and the sparring bots/analysis for everyone tired of stalling. Deliberately excluded: G2 2.5.0–2.7.0, mainline 3, third-party opponent sources (official AIs, community bots, fly-football/flywire), datasets/replays, credentials, and the official contestant-kit (public MIT; get it from the official channels). Original contents are MIT-licensed; see [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [ROADMAP.md](ROADMAP.md).
+This is the open-source subset of our 2v2 soccer (`soccer_2v2`) bot project. It contains: **G1** — all 11 online releases (SemVer 1.0.0–1.10.0, official #1–#11) of our hand-written rule/search bot, with historical notes; **G2 early** — releases 2.0.0–2.4.0 (official #12–#16) of our independent two-player possession/control rule bot, with sanitized release notes (2.5.0–2.7.0, including the current live 2.7.0, are withheld until mainline 3 ships); **12 local sparring bots** we wrote (never submitted) reproducing coffin/post/wall/keepaway/clock-control/transition styles; a public analysis of the "coffin / stalling" meta with statistics, named public ladder bots, and counterplay; and a self-contained toolkit (replay parser, kickoff-Markov analyzer, behavioural-similarity check, fast in-process bench, goal attribution). [pool/README.md](pool/README.md) also documents the **full composition of our private opponent pool** — official sparring/competition AIs, community submissions, public ladder bots (fly-football, Sun Soccer), and our local sparring bots — including what is intentionally not redistributed here. It is **not SOTA**: G1 peaked ~756, our live G2 is ~1,630. What we hope is useful: the methodology (only ladder validates behaviour-level changes; local sparring misleads), the negative results, the reproducible release snapshots, and the sparring bots/analysis for everyone tired of stalling. Deliberately excluded: G2 2.5.0–2.7.0, mainline 3, third-party opponent sources (official AIs, community bots, fly-football/flywire, Sun Soccer), datasets/replays, credentials, and the official contestant-kit (public MIT; get it from the official channels). Original contents are MIT-licensed; see [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [ROADMAP.md](ROADMAP.md).
