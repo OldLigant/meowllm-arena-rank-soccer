@@ -1,9 +1,18 @@
 # meowllm-arena-rank-soccer · 开源子集
 
-> 公开仓库：**<https://github.com/OldLigant/meowllm-arena-rank-soccer>**（由私有主仓库的 `opensource/` 目录同步生成；本包版本 **1.1.3**，见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）。
+> 公开仓库：**<https://github.com/OldLigant/meowllm-arena-rank-soccer>**（由私有主仓库的 `opensource/` 目录同步生成；本包版本 **1.1.4**，见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）。
 > **本包是什么**：一个 2v2 足球排位赛（`soccer_2v2`）bot 项目的开源子集——**G1 全部 11 个发布**、**G2 早期 5 个发布**（2.0.0–2.4.0）、**12 个自写本地陪练**、一份**堵球/棺材阵/控时**的公开分析、历史文档与一套回放/评测/归因工具。
 > **不包含**：当前在役主线 2.5.0–2.7.0（含 2.7.0 / 官方 #19）、主线 3、第三方对手源码、数据/回放、凭据、官方选手包。范围与节奏见 [ROADMAP.md](ROADMAP.md)；第三方边界见 [NOTICE.md](NOTICE.md)；许可证 **MIT**（[LICENSE](LICENSE)）。
-> **论坛讨论帖**（2026-12-16）：<https://arena.meowllm.top/rank/forum/t.html#t_1fa804ee73>。分析文档采用术语区分：**进攻型**「门柱棺材阵 / 千帧棺材阵 / 堵球」= 夹球贴墙走到对方门柱/底线、轻点续命、压哨或终场前进球；**防守型**「门柱阵」= 强队退守自家门线。两者数据分开统计，见 [analysis/coffin-and-stalling](analysis/coffin-and-stalling/README.md)。
+> **论坛讨论帖**（2026-12-16）：<https://arena.meowllm.top/rank/forum/t.html#t_1fa804ee73>。分析文档采用术语区分：**进攻型 A**（「门柱棺材阵 / 千帧棺材阵 / 堵球」，§1–§4 重点，含三种形态与两条主破法）= 夹球贴墙走到对方门柱/底线、轻点续命或等满 `STALL=300` 重置、压哨进球；**防守型 B**（「门柱阵」，§5 对照）= 强队退守自家门线。两者数据分开统计，见 [analysis/coffin-and-stalling](analysis/coffin-and-stalling/README.md)。
+
+### 从论坛来看堵球/陪练？30 秒直达
+
+| 你想看什么 | 入口 |
+|---|---|
+| **堵球/棺材阵的两种破法**（物理拆笼/窗口抢断 vs 博弈放门逼提前进球）+ 三种形态（含 `STALL=300` 重置） | [analysis/coffin-and-stalling/README.md](analysis/coffin-and-stalling/README.md) |
+| **12 个自写本地陪练**（近柱紧夹、远柱墓碑、边墙打坐、控时、快攻等） | [pool/local-bots/README.md](pool/local-bots/README.md) |
+| **已公开的早期破门柱阵代码参考**（`2.4.0` `breakPostTrap` 助跑冲缝；`2.3.0` `parkedAtOurLine` 门线死锁直追） | [mainline-2/releases/2.4.0/source.cpp](mainline-2/releases/2.4.0/source.cpp) · [2.3.0](mainline-2/releases/2.3.0/source.cpp) |
+| **回放解析 / 开球转化率 / 失球归因工具** | [tools/README.md](tools/README.md) |
 
 ## 1. 这是什么
 
@@ -30,12 +39,12 @@
 opensource/
 ├── README.md                  # 本文件
 ├── VERSIONS.md                # SemVer ↔ 官方# ↔ 公开状态
-├── CHANGELOG.md               # 开源包版本记录（1.0.0 → 1.1.3）
+├── CHANGELOG.md               # 开源包版本记录（1.0.0 → 1.1.4）
 ├── ROADMAP.md                 # 开源范围与节奏（何时补 G2 全量、哪些永不开源）
 ├── LICENSE                    # MIT
 ├── NOTICE.md                  # 第三方边界与原创性说明
 ├── AGENTS.md                  # 修改本目录的规则
-├── VERSION                    # 1.1.3
+├── VERSION                    # 1.1.4
 ├── mainline-1/                # G1 全量（1.0.0–1.10.0）
 │   ├── README.md / CHANGELOG.md
 │   ├── releases/SHA256SUMS + <semver>/source.cpp（11 份）
@@ -80,7 +89,7 @@ opensource/
 
 ## 4. 路线图（简述）
 
-- **现在（1.1.3）**：G1 全量 + G2 2.0.0–2.4.0 + 12 个本地陪练 + 堵球分析（A 进攻型 / B 防守型门柱阵拆开；含回放溯源与「保发/接发」结构）+ 工具 + 私有池组成说明。
+- **现在（1.1.4）**：G1 全量 + G2 2.0.0–2.4.0 + 12 个本地陪练 + 堵球分析（**A 前置 / B 移至 §5 对照**；补入 `STALL=300` 重置变体、静态 vs 动态夹球困境、**物理拆笼/窗口抢断 vs 博弈放门逼提前进球**两条主路线，以及已公开 `2.3.0`/`2.4.0` 代码入口）+ 工具 + 私有池组成说明。
 - **当主线 3（3.0.x）上线后**：补全 G2（2.5.0–2.7.0）源码/文档，并公开暂缓的 2 个 keepaway 陪练；届时 G2 全系列按“退役主线”方式完整开放。
 - **G3**：是否/如何开源等到有可验证成果后再决定。
 - 完整说明与更新规则见 [ROADMAP.md](ROADMAP.md)。
@@ -127,11 +136,11 @@ g++ -std=c++17 -O2 -I../contestant-kit tools/goal_explain.cpp -o /tmp/goal_expla
 
 [analysis/coffin-and-stalling/README.md](analysis/coffin-and-stalling/README.md) 是公开版分析：
 
-- 现象与定义：门柱棺材阵、边墙打坐、控时（遛狗/摆大巴）、13 行“堵门来”等；
-- 公开排位数据：棺材阵值班率与输赢的关系、半摆态、破门距离/宽度/控球步数、先开球依赖、克星名单；
-- 破法思路：耐心打到中距离中央射、打半摆态、打卡窗口、先手/领先价值、反控时压迫等（标明是观察与假设，不是定论）；
+- 现象与定义：进攻型 A 的三种形态（门柱死锁 + 轻点续命且注明 `221/266` 仅是特定 bot 周期、边墙打坐、以及不轻点卡满 `STALL=300` 重置回中圈）；防守型 B（退守自家门线）单独放 §5；
+- 公开排位数据：保发/接发收益结构、12-14 先开球败局 383→245→122、我方归档 1,048 步≈千帧等案例；
+- **两条主破法**（区分静态死锁 vs 不固定动态夹球）：**路线一（物理拆笼与实时冷却窗口抢断）**——含公开 `2.4.0` `breakPostTrap` 参考代码与社区双人撞队友挤缝思路；**路线二（博弈诱骗/放空门逼提前进球）**——引用社区 `MEGA COOK` 的「防守目标按阶段反转」，借 `KICKOFF=conceder` 抢回开球主动权；
 - **点名**：只使用公开榜单 bot 名与公开对局；只讨论打法，不评价作者；如果被点名方不希望出现，可联系修改/删除；
-- **练习**：用 [pool/local-bots](pool/local-bots/README.md) 里的棺材阵/控时/快攻陪练做对练；
+- **练习**：用 [pool/local-bots](pool/local-bots/README.md) 里的棺材阵/控时/快攻陪练做对练，并可对照 [mainline-2/releases/2.4.0/source.cpp](mainline-2/releases/2.4.0/source.cpp) 的 `breakPostTrap`；
 - 数据来源与局限：小样本、回放 1 天保留、我们的 bot 分数也不高。
 
 ## 7. 版本、许可与来源
@@ -153,4 +162,4 @@ g++ -std=c++17 -O2 -I../contestant-kit tools/goal_explain.cpp -o /tmp/goal_expla
 
 ## 9. English summary
 
-This is the open-source subset of our 2v2 soccer (`soccer_2v2`) bot project. It contains: **G1** — all 11 online releases (SemVer 1.0.0–1.10.0, official #1–#11) of our hand-written rule/search bot, with historical notes; **G2 early** — releases 2.0.0–2.4.0 (official #12–#16) of our independent two-player possession/control rule bot, with sanitized release notes (2.5.0–2.7.0, including the current live 2.7.0, are withheld until mainline 3 ships); **12 local sparring bots** we wrote (never submitted) reproducing coffin/post/wall/keepaway/clock-control/transition styles; a public analysis of the "coffin / stalling" meta with statistics, named public ladder bots, and counterplay; and a self-contained toolkit (replay parser, kickoff-Markov analyzer, behavioural-similarity check, fast in-process bench, goal attribution). [pool/README.md](pool/README.md) also documents the **full composition of our private opponent pool** — official sparring/competition AIs, community submissions, public ladder bots (fly-football, Sun Soccer), and our local sparring bots — including what is intentionally not redistributed here. It is **not SOTA**: G1 peaked ~756, our live G2 is ~1,630. What we hope is useful: the methodology (only ladder validates behaviour-level changes; local sparring misleads), the negative results, the reproducible release snapshots, and the sparring bots/analysis for everyone tired of stalling. Deliberately excluded: G2 2.5.0–2.7.0, mainline 3, third-party opponent sources (official AIs, community bots, fly-football/flywire, Sun Soccer), datasets/replays, credentials, and the official contestant-kit (public MIT; get it from the official channels). Original contents are MIT-licensed; see [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [ROADMAP.md](ROADMAP.md).
+This is the open-source subset of our 2v2 soccer (`soccer_2v2`) bot project (v1.1.4). It contains: **G1** — all 11 online releases (SemVer 1.0.0–1.10.0, official #1–#11) of our hand-written rule/search bot, with historical notes; **G2 early** — releases 2.0.0–2.4.0 (official #12–#16) of our independent two-player possession/control rule bot, with sanitized release notes (2.5.0–2.7.0, including the current live 2.7.0, are withheld until mainline 3 ships); **12 local sparring bots** we wrote (never submitted) reproducing coffin/post/wall/keepaway/clock-control/transition styles; a revised A-first public analysis of the "coffin / stalling" meta (covering the three offensive variants including the no-tap `STALL=300` reset, static vs dynamic clamps, and two complementary counterplay routes: physical break / live cooldown-window steals with public `2.4.0` `breakPostTrap` reference code vs game-theoretic open-net pressure to reclaim `KICKOFF=conceder` possession); and a self-contained toolkit (replay parser, kickoff-Markov analyzer, behavioural-similarity check, fast in-process bench, goal attribution). [pool/README.md](pool/README.md) also documents the **full composition of our private opponent pool** — official sparring/competition AIs, community submissions, public ladder bots (fly-football, Sun Soccer), and our local sparring bots — including what is intentionally not redistributed here. It is **not SOTA**: G1 peaked ~756, our live G2 is ~1,630. What we hope is useful: the methodology (only ladder validates behaviour-level changes; local sparring misleads), the negative results, the reproducible release snapshots, and the sparring bots/analysis for everyone tired of stalling. Deliberately excluded: G2 2.5.0–2.7.0, mainline 3, third-party opponent sources (official AIs, community bots, fly-football/flywire, Sun Soccer), datasets/replays, credentials, and the official contestant-kit (public MIT; get it from the official channels). Original contents are MIT-licensed; see [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [ROADMAP.md](ROADMAP.md).
